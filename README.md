@@ -43,7 +43,7 @@ Książka może być w dowolnym języku — mapy zawsze są po polsku.
    - macOS / Linux: `~/.claude/skills/book-mindmap`
 
    ```bash
-   git clone https://github.com/<twoj-login>/mind-maps-skill.git
+   git clone https://github.com/AdamSzerszen/mind-maps-skill.git
    cp -r mind-maps-skill/book-mindmap ~/.claude/skills/
    ```
 2. Zainstaluj biblioteki Pythona: `pip install pypdf lxml reportlab pillow`
