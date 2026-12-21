@@ -1,5 +1,7 @@
 # mind-maps-skill — książka → kolorowe mapy myśli
 
+🇵🇱 Polski · 🇬🇧 [English version](README.en.md)
+
 Skill dla **Claude** (aplikacja claude.ai / desktop oraz **Claude Code**), który z książki w formacie
 **PDF lub EPUB** tworzy kolorowe **mapy myśli po polsku** do szybszej nauki — w stylu Tony'ego Buzana,
 iMindMap i IQ Matrix. Wynikiem jest jeden plik PDF:
@@ -86,9 +88,3 @@ Ograniczenia: brak OCR (skany bez warstwy tekstu nie są obsługiwane); emoji z�
 - Czcionki: DejaVu Sans (licencja Bitstream Vera/DejaVu), Kalam, Architects Daughter, Comic Neue
   (**SIL Open Font License**) — pliki licencji w [`book-mindmap/assets/fonts`](book-mindmap/assets/fonts).
 
----
-
-*English summary:* a Claude skill that turns a PDF/EPUB book into colourful Polish mind maps (overview +
-per-chapter maps) with icons, memory aids and a level-dependent glossary, rendered to a single PDF.
-Install by uploading `dist/book-mindmap.zip` in Claude settings, or copy `book-mindmap/` into
-`~/.claude/skills/` for Claude Code.
