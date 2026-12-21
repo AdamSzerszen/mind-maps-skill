@@ -86,7 +86,7 @@ sequences) and flags have no icons.
 ## Licenses
 
 - Code (scripts, SKILL.md): **MIT** — see [LICENSE](LICENSE).
-- Icons: [OpenMoji](https://openmoji.org) — **CC BY-SA 4.0** ([license](book-mindmap/assets/icons/LICENSE-OpenMoji.txt)).
+- Icons: [OpenMoji](https://openmoji.org) — **CC BY-SA 4.0** ([license](book-mindmap/assets/LICENSE-OpenMoji.txt)).
   Every page of a generated PDF credits the icon authors.
 - Fonts: DejaVu Sans (Bitstream Vera/DejaVu license), Kalam, Architects Daughter, Comic Neue
   (**SIL Open Font License**) — license files in [`book-mindmap/assets/fonts`](book-mindmap/assets/fonts).

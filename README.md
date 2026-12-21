@@ -83,7 +83,7 @@ Ograniczenia: brak OCR (skany bez warstwy tekstu nie są obsługiwane); emoji z�
 ## Licencje
 
 - Kod (skrypty, SKILL.md): **MIT** — zob. [LICENSE](LICENSE).
-- Ikony: [OpenMoji](https://openmoji.org) — **CC BY-SA 4.0** ([licencja](book-mindmap/assets/icons/LICENSE-OpenMoji.txt)).
+- Ikony: [OpenMoji](https://openmoji.org) — **CC BY-SA 4.0** ([licencja](book-mindmap/assets/LICENSE-OpenMoji.txt)).
   Każda strona wygenerowanego PDF zawiera informację o autorstwie ikon.
 - Czcionki: DejaVu Sans (licencja Bitstream Vera/DejaVu), Kalam, Architects Daughter, Comic Neue
   (**SIL Open Font License**) — pliki licencji w [`book-mindmap/assets/fonts`](book-mindmap/assets/fonts).

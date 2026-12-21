@@ -18,17 +18,18 @@ Map JSON (full description in SKILL.md):
 Icons are emoji; only emoji listed in assets/icons.tsv are drawn.
 Dependencies: reportlab, pillow (both preinstalled in Claude's sandbox).
 """
-import hashlib, json, math, os, random, sys, textwrap
+import hashlib, io, json, math, os, random, sys, textwrap, zipfile
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.colors import HexColor, Color, white
 from reportlab.platypus import Paragraph
 from reportlab.lib.styles import ParagraphStyle
+from reportlab.lib.utils import ImageReader
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, '..', 'assets')
-ICONS = os.path.join(ASSETS, 'icons')
+ICONS_ZIP = os.path.join(ASSETS, 'icons.zip')   # OpenMoji PNGs, one archive (skill uploads allow max 200 files)
 FONTS = os.path.join(ASSETS, 'fonts')
 
 _CMAP = {}
@@ -77,15 +78,23 @@ def tint(hexc, f=0.88):
     return Color(c.red + (1 - c.red) * f, c.green + (1 - c.green) * f, c.blue + (1 - c.blue) * f)
 
 
+_ZIP = zipfile.ZipFile(ICONS_ZIP)
+_NAMES = set(_ZIP.namelist())
+_IMG = {}
+
+
 def icon_path(emoji):
+    """Return a drawable image for an emoji (or None if the icon set lacks it)."""
     if not emoji:
         return None
     for code in ('-'.join(f'{ord(ch):X}' for ch in emoji),
                  '-'.join(f'{ord(ch):X}' for ch in emoji if ord(ch) != 0xFE0F)):
         for cand in (code, code + '-FE0F'):
-            p = os.path.join(ICONS, cand + '.png')
-            if os.path.exists(p):
-                return p
+            name = cand + '.png'
+            if name in _NAMES:
+                if name not in _IMG:
+                    _IMG[name] = ImageReader(io.BytesIO(_ZIP.read(name)))
+                return _IMG[name]
     MISSING.add(emoji)
     return None
 
