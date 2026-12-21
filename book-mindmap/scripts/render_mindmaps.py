@@ -29,7 +29,7 @@ from reportlab.lib.utils import ImageReader
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, '..', 'assets')
-ICONS_ZIP = os.path.join(ASSETS, 'icons.zip')   # OpenMoji PNGs, one archive (skill uploads allow max 200 files)
+ICONS_ZIP = os.path.join(ASSETS, 'icons.dat')   # OpenMoji PNGs in one zip-format archive (skill uploads allow max 200 files)
 FONTS = os.path.join(ASSETS, 'fonts')
 
 _CMAP = {}

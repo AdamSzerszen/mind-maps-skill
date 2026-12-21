@@ -37,7 +37,8 @@ Książka może być w dowolnym języku — mapy zawsze są po polsku.
 ### Aplikacja Claude (claude.ai / desktop)
 1. Pobierz [`dist/book-mindmap.zip`](dist/book-mindmap.zip).
 2. Ustawienia → *Capabilities* → włącz *Code execution and file creation*.
-3. Ustawienia → *Capabilities* → *Skills* → **Upload skill** → wybierz `book-mindmap.zip`.
+3. Wejdź na [claude.ai/customize/skills](https://claude.ai/customize/skills) → **+** → *Upload a skill* → wybierz `book-mindmap.zip`.
+   Jeśli okno wgrywania zgłosi, że brakuje „top-level SKILL.md”, użyj [`dist/book-mindmap-flat.zip`](dist/book-mindmap-flat.zip) (SKILL.md w głównym katalogu archiwum).
 
 ### Claude Code (CLI)
 1. Skopiuj folder [`book-mindmap`](book-mindmap) do folderu skilli:

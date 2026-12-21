@@ -39,7 +39,8 @@ to get maps in another language, change the “always in Polish” rule at the t
 ### Claude app (claude.ai / desktop)
 1. Download [`dist/book-mindmap.zip`](dist/book-mindmap.zip).
 2. Settings → *Capabilities* → enable *Code execution and file creation*.
-3. Settings → *Capabilities* → *Skills* → **Upload skill** → choose `book-mindmap.zip`.
+3. Go to [claude.ai/customize/skills](https://claude.ai/customize/skills) → **+** → *Upload a skill* → choose `book-mindmap.zip`.
+   If the upload dialog asks for a “top-level SKILL.md”, use [`dist/book-mindmap-flat.zip`](dist/book-mindmap-flat.zip) instead (SKILL.md at the archive root).
 
 ### Claude Code (CLI)
 1. Copy the [`book-mindmap`](book-mindmap) folder into your skills folder:
