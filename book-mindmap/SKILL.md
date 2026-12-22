@@ -1,6 +1,6 @@
 ---
 name: book-mindmap
-description: Turns a book (PDF or EPUB) into colourful Polish mind maps for learning, saved as one PDF - an overview map of the whole book plus detailed maps per chapter, with icons and memory aids (acronym, rhyme, story, associations, self-check questions). Use when the user wants mind maps, a visual summary or study notes from a book or e-book file, in any source language.
+description: Turns a book (PDF or EPUB) into colourful Polish mind maps for learning, saved as one PDF - an overview map of the whole book plus detailed maps per chapter, each preceded by a chapter summary, with icons and memory aids (acronym, rhyme, story, associations, self-check questions). Use when the user wants mind maps, a visual summary or study notes from a book or e-book file, in any source language.
 ---
 
 # Książka → mapy myśli (PDF)
@@ -19,8 +19,13 @@ Od poziomu zależy słowniczek pojęć pod każdą mapą. Ustal go z wiadomości
 - **średni** (domyślny, gdy użytkownik nic nie napisał): „coś tam wiem”, „średnio”;
 - **zaawansowany**: np. „znam temat”, „jestem w tym dobry”, „pracuję w tej branży”, „bez słowniczka”.
 Nie dopytuj; jeśli nic nie wiadomo, przyjmij **średni** i powiedz w jednym zdaniu, jak to zmienić.
-Zapisz wybór w `WORK/settings.json` (`{"level": "laik|średni|zaawansowany"}`), żeby przy wznowieniu
-pracy nad tą samą książką użyć tego samego poziomu (chyba że użytkownik poda nowy).
+**Streszczenia rozdziałów** (strona ze streszczeniem w PDF tuż przed mapą rozdziału):
+- **krótkie** (domyślne): ok. 150–250 słów + 3–5 najważniejszych wniosków;
+- **długie**: gdy użytkownik prosi o „dłuższe / szczegółowe / pełne streszczenia”: ok. 400–700 słów + 5–8 wniosków;
+- **brak**: „bez streszczeń”, „tylko mapy”.
+
+Zapisz wybory w `WORK/settings.json` (`{"level": "laik|średni|zaawansowany", "summary": "krótkie|długie|brak"}`),
+żeby przy wznowieniu pracy nad tą samą książką użyć tych samych ustawień (chyba że użytkownik poda nowe).
 
 ## Krok 1. Wyciągnij treść
 
@@ -82,6 +87,17 @@ własnymi słowami (nie cytuj książki); przy książce obcojęzycznej podaj or
 - **zaawansowany**: bez słowniczka (pomiń pole `glossary`).
 Mapa całej książki dostaje słowniczek najważniejszych pojęć całej książki: laik 8–12, średni ok. 5.
 
+### Streszczenie (`summary`, `key_points`)
+
+Gdy streszczenia są włączone, każda mapa rozdziału dostaje pole `summary` (tekst po polsku, akapity
+oddzielone `\n\n`) i `key_points` (lista krótkich zdań). Renderer stawia je na osobnej stronie przed mapą.
+- Pisz własnymi słowami, w czasie teraźniejszym, prozą (nie listą): o czym jest rozdział, główna teza,
+  najważniejsze argumenty/kroki i przykłady z książki, wniosek. Bez cytowania dłuższych fragmentów.
+- Streszczenie ma prowadzić do mapy: używaj tych samych pojęć co gałęzie główne, w tej samej kolejności.
+- Poziom wiedzy dotyczy też streszczenia: dla laika objaśniaj pojęcia w biegu, dla zaawansowanego pisz zwięźlej.
+- Mapa podzielona na kilka części: streszczenie tylko tej części. Mapa całej książki: streszczenie całej
+  książki (krótkie ok. 250 słów, długie ok. 600).
+
 ### Różnorodność — każda mapa ma wyglądać inaczej
 
 Mapy nie mogą być do siebie podobne jak spod sztancy: różnorodność pomaga pamięci (każdą mapę
@@ -119,7 +135,9 @@ zapamiętuje się jako osobny „obraz”). Dla każdej mapy świadomie dobierz:
  ],
  "links": [{"from": "tylko 32 bity", "to": "Wnioski", "label": "lekcja"}],
  "mnemonic": {"acronym": "…", "rhyme": "…\n…", "story": "…", "associations": ["…"], "questions": ["…"]},
- "glossary": [{"term": "Rootkit", "def": "złośliwy program, który ukrywa swoją obecność w systemie."}]}
+ "glossary": [{"term": "Rootkit", "def": "złośliwy program, który ukrywa swoją obecność w systemie."}],
+ "summary": "Pierwszy akapit…\n\nDrugi akapit…",
+ "key_points": ["…", "…"]}
 ```
 Opcjonalnie gałąź główna może mieć `"color": "#RRGGBB"`, a mapa `"palette": [...]`; domyślnie kolory
 są dobierane z kilku żywych palet. Emoji złożone (z łącznikiem ZWJ, np. 🧑‍💻) i flagi nie są dostępne.
@@ -144,6 +162,6 @@ python SKILL_DIR/scripts/render_mindmaps.py WORK/maps "<WORK>/<Tytuł> - mapy my
 
 - Aplikacja Claude: skopiuj PDF do `/mnt/user-data/outputs/` i podaj link.
 - Claude Code: zostaw PDF obok książki (lub tam, gdzie wskaże użytkownik) i podaj ścieżkę.
-Podsumuj krótko: jaki poziom wiedzy przyjęto, ile map, które rozdziały pominięto i dlaczego, czy coś wymaga uwagi.
+Podsumuj krótko: jaki poziom wiedzy i rodzaj streszczeń przyjęto, ile map, które rozdziały pominięto i dlaczego, czy coś wymaga uwagi.
 
 Ikony: OpenMoji (CC BY-SA 4.0). Czcionki: DejaVu Sans, Kalam, Architects Daughter, Comic Neue (OFL). Informacja o licencji ikon jest w stopce każdej strony.

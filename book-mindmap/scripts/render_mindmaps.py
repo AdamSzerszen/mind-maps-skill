@@ -14,7 +14,8 @@ Map JSON (full description in SKILL.md):
  "branches": [{"label": "...", "icon": "🔍", "highlight": true,
                "children": [{"label": "...", "icon": "💡", "children": [...]}]}],
  "links": [{"from": "label A", "to": "label B", "label": "="}],   # optional cross-links
- "mnemonic": {"acronym": "...", "rhyme": "...", "story": "...", "associations": [...], "questions": [...]}}
+ "mnemonic": {"acronym": "...", "rhyme": "...", "story": "...", "associations": [...], "questions": [...]},
+ "summary": "Akapit 1...\n\nAkapit 2...", "key_points": ["...", "..."]}   # optional page before the map
 Icons are emoji; only emoji listed in assets/icons.tsv are drawn.
 Dependencies: reportlab, pillow (both preinstalled in Claude's sandbox).
 """
@@ -763,6 +764,67 @@ def draw_glossary(c, g, y0, page_w):
         x += g['col_w'] + 16
 
 
+def render_summary(c, mp, book, page_no):
+    """Chapter summary on its own A4 page(s), placed right before the chapter's map.
+    Returns the number of pages used."""
+    from reportlab.platypus import Frame, KeepTogether, Spacer
+    W, H = 595, 842
+    m = 54
+    base = ParagraphStyle('s', fontName='MM', fontSize=11, leading=16.5, textColor=HexColor('#263238'),
+                          spaceAfter=8, alignment=4)
+    head = ParagraphStyle('h', fontName='MM-Bold', fontSize=12.5, leading=16, textColor=HexColor('#5E35B1'),
+                          spaceBefore=6, spaceAfter=6)
+    pt = ParagraphStyle('p', parent=base, leftIndent=14, bulletIndent=2, spaceAfter=4, alignment=0)
+    text = mp['summary'] if isinstance(mp['summary'], str) else '\n\n'.join(mp['summary'])
+    story = [Paragraph(esc(par).replace('\n', '<br/>'), base) for par in text.split('\n\n') if par.strip()]
+    if mp.get('key_points'):
+        story.append(Spacer(1, 6))
+        story.append(Paragraph('Najważniejsze wnioski', head))
+        story += [Paragraph(esc(k), pt, bulletText='✔') for k in mp['key_points']]
+    words = len(text.split())
+    pages = 0
+    while story or pages == 0:
+        c.setPageSize((W, H))
+        c.setFillColor(HexColor('#FFFDF7'))
+        c.rect(0, 0, W, H, stroke=0, fill=1)
+        top = H - m
+        if pages == 0:
+            ip = icon_path(mp.get('icon'))
+            if ip:
+                draw_icon(c, ip, m, top - 44, 44)
+            c.setFillColor(HexColor('#78909C'))
+            draw_text(c, m + (54 if ip else 0), top - 12, 'Streszczenie', 'MM-Bold', 11)
+            c.setFillColor(HexColor('#37474F'))
+            title_lines = textwrap.wrap(mp.get('title', ''), 52) or ['']
+            y = top - 32
+            for l in title_lines:
+                draw_text(c, m + (54 if ip else 0), y, l, 'MM-Bold', 17)
+                y -= 21
+            c.setFillColor(HexColor('#90A4AE'))
+            draw_text(c, m + (54 if ip else 0), y - 2,
+                      f"{mp.get('subtitle', '')}{' · ' if mp.get('subtitle') else ''}ok. {max(1, round(words / 200))} min czytania",
+                      'MM', 9.5)
+            top = y - 22
+            c.setStrokeColor(HexColor('#FFD54F'))
+            c.setLineWidth(3)
+            c.line(m, top + 6, W - m, top + 6)
+        f = Frame(m, m + 14, W - 2 * m, top - m - 14, leftPadding=0, rightPadding=0, topPadding=6, bottomPadding=0)
+        f.addFromList(story, c)
+        c.setFillColor(HexColor('#90A4AE'))
+        draw_text(c, m, m - 14, f"{book.get('title', '')} · {book.get('author', '')}", 'MM', 8)
+        tail = str(page_no + pages)
+        draw_text(c, W - m - tw(tail, 'MM', 8), m - 14, tail, 'MM', 8)
+        if pages == 0:
+            key = f's{page_no}'
+            c.bookmarkPage(key)
+            c.addOutlineEntry('Streszczenie: ' + mp.get('title', ''), key, level=0)
+        c.showPage()
+        pages += 1
+        if pages > 6:
+            break
+    return pages
+
+
 def render_map(c, mp, book, page_no, map_index):
     style = mp.get('style') or ('organic' if map_index % 3 != 2 else 'boxes')
     if style not in ('organic', 'boxes', 'classic'):
@@ -891,8 +953,12 @@ def main():
     c = canvas.Canvas(sys.argv[2])
     c.setTitle(f"Mapy myśli – {data.get('title', '')}")
     c.setAuthor(data.get('author', ''))
+    page = 1
     for i, mp in enumerate(data['maps']):
-        render_map(c, mp, data, i + 1, i)
+        if mp.get('summary'):
+            page += render_summary(c, mp, data, page)
+        render_map(c, mp, data, page, i)
+        page += 1
     c.showOutline()
     c.save()
     print(f"Zapisano {len(data['maps'])} map do {sys.argv[2]}")

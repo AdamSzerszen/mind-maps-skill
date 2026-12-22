@@ -9,7 +9,8 @@ IQ Matrix. The result is a single PDF file:
 1. an **overview map of the whole book** (like a table of contents),
 2. **detailed maps** — at least one per chapter (Claude splits long chapters on its own),
 3. under every map a **“Remember”** panel: acronym, rhyme, short story, associations, self-check questions,
-4. a **glossary of terms** matched to your level of knowledge.
+4. a **glossary of terms** matched to your level of knowledge,
+5. a **chapter summary** on the page before each map (short by default; ask for longer ones or turn them off: “no summaries”).
 
 The book can be in any language. **Maps are written in Polish** (the skill was built for Polish readers);
 to get maps in another language, change the “always in Polish” rule at the top of
@@ -17,6 +18,7 @@ to get maps in another language, change the “always in Polish” rule at the t
 
 ![Example map — organic style](examples/preview-1.jpg)
 ![Example map — “boxes” style](examples/preview-2.jpg)
+![Example chapter summary page](examples/preview-summary.jpg)
 
 ## Features
 

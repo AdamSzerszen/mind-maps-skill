@@ -9,12 +9,14 @@ iMindMap i IQ Matrix. Wynikiem jest jeden plik PDF:
 1. **mapa całej książki** (jak spis treści),
 2. **mapy szczegółowe** — co najmniej jedna na rozdział (długie rozdziały Claude sam dzieli),
 3. pod każdą mapą ramka **„Zapamiętaj”**: akronim, rymowanka, historyjka, skojarzenia, pytania kontrolne,
-4. **słowniczek pojęć** dopasowany do Twojego poziomu wiedzy.
+4. **słowniczek pojęć** dopasowany do Twojego poziomu wiedzy,
+5. **streszczenie rozdziału** na stronie przed jego mapą (krótkie domyślnie; można poprosić o dłuższe albo wyłączyć: „bez streszczeń”).
 
 Książka może być w dowolnym języku — mapy zawsze są po polsku.
 
 ![Przykładowa mapa — styl organiczny](examples/preview-1.jpg)
 ![Przykładowa mapa — styl „ramki”](examples/preview-2.jpg)
+![Przykładowe streszczenie rozdziału](examples/preview-summary.jpg)
 
 ## Co potrafi
 

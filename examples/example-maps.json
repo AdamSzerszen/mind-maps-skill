@@ -1,23 +1,207 @@
-{"title":"Przykład: jak uczyć się z map myśli","author":"mind-maps-skill",
-"maps":[
-{"title":"Jak tworzyć mapy myśli","subtitle":"Przykład stylu „organic” · poziom: laik","style":"organic","center":"Mapa myśli","icon":"🧠","decor":["⏰","🎨"],
- "branches":[
-  {"label":"Centrum","icon":"🎯","children":[{"label":"jeden temat"},{"label":"obraz zamiast słów","icon":"🖼️"}]},
-  {"label":"Gałęzie","icon":"🌳","children":[{"label":"grube przy środku"},{"label":"falujące, organiczne"},{"label":"każda inny kolor","icon":"🌈"}]},
-  {"label":"Słowa","icon":"✏️","children":[{"label":"1 słowo na linii"},{"label":"słowa kluczowe","highlight":true}]},
-  {"label":"Obrazy","icon":"📷","children":[{"label":"1 obraz = 1000 słów"},{"label":"zabawne skojarzenia","icon":"😄"}]},
-  {"label":"Powtórki","icon":"🔁","children":[{"label":"po 1 dniu"},{"label":"po tygodniu"},{"label":"po miesiącu","icon":"📅"}]}
- ],
- "links":[{"from":"zabawne skojarzenia","to":"słowa kluczowe","label":"wzmacnia"}],
- "mnemonic":{"acronym":"C-G-S-O-P: „Ciekawe Gałęzie Sprzyjają Odświeżaniu Pamięci”","rhyme":"Środek, gałąź, słowo, obraz,\npowtórz jutro, potem teraz.","story":"W środku ogrodu (centrum) rośnie tęczowe drzewo (gałęzie). Na każdej gałęzi siedzi ptak z jednym słowem w dziobie (słowa) i aparatem na szyi (obrazy). Co rano budzik (powtórki) przypomina mu, żeby zaśpiewał je znowu.","associations":["Kolor = szuflada w pamięci","Gałąź = ścieżka skojarzeń"],"questions":["Ile słów piszemy na jednej linii?","Kiedy robić powtórki?"]},
- "glossary":[{"term":"Mapa myśli","def":"rysunek, w którym temat jest w środku, a skojarzenia rozchodzą się gałęziami — jak korzenie drzewa."},{"term":"Słowo kluczowe","def":"jedno słowo, które przywołuje całą myśl, jak hasło w krzyżówce."},{"term":"Powtórka rozłożona w czasie","def":"powtarzanie materiału w rosnących odstępach (dzień, tydzień, miesiąc), by trafił do pamięci długotrwałej."}]},
-{"title":"Elementy dobrej notatki","subtitle":"Przykład stylu „boxes” · poziom: średni","style":"boxes","center":"Dobra notatka","icon":"📝","decor":["📚"],
- "branches":[
-  {"label":"Struktura","icon":"🧱","children":[{"label":"hierarchia"},{"label":"od ogółu do szczegółu"}]},
-  {"label":"Kolory","icon":"🎨","children":[{"label":"kod kolorów"},{"label":"wyróżnienia","highlight":true}]},
-  {"label":"Symbole","icon":"🔣","children":[{"label":"strzałki"},{"label":"ikony"},{"label":"znaki = ≠"}]},
-  {"label":"Aktywne przypominanie","icon":"❓","children":[{"label":"pytania kontrolne"},{"label":"zakryj i odtwórz"}]}
- ],
- "mnemonic":{"acronym":"S-K-S-A: „Sowa Koloruje Swoje Albumy”","questions":["Czym jest aktywne przypominanie?"]},
- "glossary":[{"term":"Aktywne przypominanie","def":"odtwarzanie wiedzy z pamięci zamiast ponownego czytania."}]}
-]}
+{
+ "title": "Przykład: jak uczyć się z map myśli",
+ "author": "mind-maps-skill",
+ "maps": [
+  {
+   "title": "Jak tworzyć mapy myśli",
+   "subtitle": "Przykład stylu „organic” · poziom: laik",
+   "style": "organic",
+   "center": "Mapa myśli",
+   "icon": "🧠",
+   "decor": [
+    "⏰",
+    "🎨"
+   ],
+   "branches": [
+    {
+     "label": "Centrum",
+     "icon": "🎯",
+     "children": [
+      {
+       "label": "jeden temat"
+      },
+      {
+       "label": "obraz zamiast słów",
+       "icon": "🖼️"
+      }
+     ]
+    },
+    {
+     "label": "Gałęzie",
+     "icon": "🌳",
+     "children": [
+      {
+       "label": "grube przy środku"
+      },
+      {
+       "label": "falujące, organiczne"
+      },
+      {
+       "label": "każda inny kolor",
+       "icon": "🌈"
+      }
+     ]
+    },
+    {
+     "label": "Słowa",
+     "icon": "✏️",
+     "children": [
+      {
+       "label": "1 słowo na linii"
+      },
+      {
+       "label": "słowa kluczowe",
+       "highlight": true
+      }
+     ]
+    },
+    {
+     "label": "Obrazy",
+     "icon": "📷",
+     "children": [
+      {
+       "label": "1 obraz = 1000 słów"
+      },
+      {
+       "label": "zabawne skojarzenia",
+       "icon": "😄"
+      }
+     ]
+    },
+    {
+     "label": "Powtórki",
+     "icon": "🔁",
+     "children": [
+      {
+       "label": "po 1 dniu"
+      },
+      {
+       "label": "po tygodniu"
+      },
+      {
+       "label": "po miesiącu",
+       "icon": "📅"
+      }
+     ]
+    }
+   ],
+   "links": [
+    {
+     "from": "zabawne skojarzenia",
+     "to": "słowa kluczowe",
+     "label": "wzmacnia"
+    }
+   ],
+   "mnemonic": {
+    "acronym": "C-G-S-O-P: „Ciekawe Gałęzie Sprzyjają Odświeżaniu Pamięci”",
+    "rhyme": "Środek, gałąź, słowo, obraz,\npowtórz jutro, potem teraz.",
+    "story": "W środku ogrodu (centrum) rośnie tęczowe drzewo (gałęzie). Na każdej gałęzi siedzi ptak z jednym słowem w dziobie (słowa) i aparatem na szyi (obrazy). Co rano budzik (powtórki) przypomina mu, żeby zaśpiewał je znowu.",
+    "associations": [
+     "Kolor = szuflada w pamięci",
+     "Gałąź = ścieżka skojarzeń"
+    ],
+    "questions": [
+     "Ile słów piszemy na jednej linii?",
+     "Kiedy robić powtórki?"
+    ]
+   },
+   "glossary": [
+    {
+     "term": "Mapa myśli",
+     "def": "rysunek, w którym temat jest w środku, a skojarzenia rozchodzą się gałęziami — jak korzenie drzewa."
+    },
+    {
+     "term": "Słowo kluczowe",
+     "def": "jedno słowo, które przywołuje całą myśl, jak hasło w krzyżówce."
+    },
+    {
+     "term": "Powtórka rozłożona w czasie",
+     "def": "powtarzanie materiału w rosnących odstępach (dzień, tydzień, miesiąc), by trafił do pamięci długotrwałej."
+    }
+   ],
+   "summary": "Mapa myśli to notatka, która działa tak jak mózg: zamiast linijek tekstu ma jeden centralny temat i rozchodzące się od niego gałęzie skojarzeń. W środku umieszczamy obraz tematu, bo obrazy zapamiętujemy szybciej niż słowa.\n\nGałęzie są grube przy środku i cieńsze na końcach, falujące i każda w innym kolorze — kolor działa jak szuflada w pamięci. Na każdej linii piszemy jedno słowo kluczowe, a przy ważnych miejscach dodajemy obrazki i zabawne skojarzenia. Na koniec mapa wymaga powtórek: po dniu, po tygodniu i po miesiącu.",
+   "key_points": [
+    "Centrum = obraz tematu.",
+    "Jedno słowo kluczowe na linii.",
+    "Kolory i obrazy wzmacniają pamięć.",
+    "Powtórki: dzień, tydzień, miesiąc."
+   ]
+  },
+  {
+   "title": "Elementy dobrej notatki",
+   "subtitle": "Przykład stylu „boxes” · poziom: średni",
+   "style": "boxes",
+   "center": "Dobra notatka",
+   "icon": "📝",
+   "decor": [
+    "📚"
+   ],
+   "branches": [
+    {
+     "label": "Struktura",
+     "icon": "🧱",
+     "children": [
+      {
+       "label": "hierarchia"
+      },
+      {
+       "label": "od ogółu do szczegółu"
+      }
+     ]
+    },
+    {
+     "label": "Kolory",
+     "icon": "🎨",
+     "children": [
+      {
+       "label": "kod kolorów"
+      },
+      {
+       "label": "wyróżnienia",
+       "highlight": true
+      }
+     ]
+    },
+    {
+     "label": "Symbole",
+     "icon": "🔣",
+     "children": [
+      {
+       "label": "strzałki"
+      },
+      {
+       "label": "ikony"
+      },
+      {
+       "label": "znaki = ≠"
+      }
+     ]
+    },
+    {
+     "label": "Aktywne przypominanie",
+     "icon": "❓",
+     "children": [
+      {
+       "label": "pytania kontrolne"
+      },
+      {
+       "label": "zakryj i odtwórz"
+      }
+     ]
+    }
+   ],
+   "mnemonic": {
+    "acronym": "S-K-S-A: „Sowa Koloruje Swoje Albumy”",
+    "questions": [
+     "Czym jest aktywne przypominanie?"
+    ]
+   },
+   "glossary": [
+    {
+     "term": "Aktywne przypominanie",
+     "def": "odtwarzanie wiedzy z pamięci zamiast ponownego czytania."
+    }
+   ]
+  }
+ ]
+}
