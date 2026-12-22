@@ -34,6 +34,21 @@ Książka może być w dowolnym języku — mapy zawsze są po polsku.
 - Długie książki: każda mapa zapisuje się od razu do pliku, więc pracę można wznowić w nowej rozmowie
   („dokończ mapy”).
 
+## Pobranie projektu na dysk
+
+Pliki skilla nie trafiają same na Twój komputer. Kopię lokalną zrobisz na dwa sposoby:
+
+- **git** (łatwo potem pobrać aktualizacje przez `git pull`):
+
+  ```bash
+  git clone https://github.com/AdamSzerszen/mind-maps-skill.git
+  ```
+  Na Windows np. do wybranego folderu: `git clone https://github.com/AdamSzerszen/mind-maps-skill.git C:\GIT\mind-maps-skill`
+- **bez gita:** na stronie repozytorium kliknij **Code → Download ZIP** i rozpakuj archiwum.
+
+Do aplikacji Claude wgrywasz tylko plik `dist/book-mindmap.zip`; do Claude Code kopiujesz folder `book-mindmap`
+(zob. niżej).
+
 ## Instalacja
 
 ### Aplikacja Claude (claude.ai / desktop)

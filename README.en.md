@@ -36,6 +36,21 @@ to get maps in another language, change the “always in Polish” rule at the t
 - Long books: every map is saved to a file right away, so work can be resumed in a new conversation
   (“finish the maps” / „dokończ mapy”).
 
+## Getting the project onto your disk
+
+The skill files don't land on your computer by themselves. Make a local copy in one of two ways:
+
+- **git** (easy to update later with `git pull`):
+
+  ```bash
+  git clone https://github.com/AdamSzerszen/mind-maps-skill.git
+  ```
+  On Windows, e.g. into a folder of your choice: `git clone https://github.com/AdamSzerszen/mind-maps-skill.git C:\GIT\mind-maps-skill`
+- **without git:** on the repository page click **Code → Download ZIP** and unpack it.
+
+For the Claude app you only upload `dist/book-mindmap.zip`; for Claude Code you copy the `book-mindmap` folder
+(see below).
+
 ## Installation
 
 ### Claude app (claude.ai / desktop)
